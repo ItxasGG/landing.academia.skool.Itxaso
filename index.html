@@ -599,6 +599,8 @@
   @media (min-width: 640px) { .courses { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1040px) { .courses { grid-template-columns: repeat(4, 1fr); } }
   .course { --cut: 22px; min-height: 12rem; }
+  /* Portadas de los cursos: misma proporción que las imágenes (700 × 375) para que se vean enteras */
+  .course--photo { min-height: 0; aspect-ratio: 700 / 375; background: var(--white); }
   .course__body { padding: 2rem 1.6rem; display: flex; flex-direction: column; height: 100%; justify-content: flex-end; }
   .course h4 {
     font-family: var(--font-sub); font-weight: 700; text-transform: uppercase;
@@ -848,10 +850,22 @@
         <h3 class="subhead">Cursos</h3>
         <p>Estos cursos ya están completos y disponibles desde el primer día:</p>
         <ul class="courses">
-          <li class="course bevel-line reveal"><div class="course__body"><h4>Trabajar tus objetivos</h4><p>Sueños con piernas</p></div></li>
-          <li class="course bevel-line reveal"><div class="course__body"><h4>12 claves para el bienestar</h4><p>¿Vives o existes?</p></div></li>
-          <li class="course bevel-line reveal"><div class="course__body"><h4>Reset Mental 21 días</h4></div></li>
-          <li class="course bevel-line reveal"><div class="course__body"><h4>Autoliderazgo</h4></div></li>
+          <li class="course course--photo bevel photo reveal">
+            <img src="curso-objetivos.jpg" alt="Portada del curso Trabajar tus objetivos: la palabra OBJETIVOS en grande sobre una mujer con los brazos abiertos en lo alto de una montaña" width="700" height="375" loading="lazy" decoding="async">
+            <h4 class="sr-only">Trabajar tus objetivos<span class="sr-only">: Sueños con piernas</span></h4>
+          </li>
+          <li class="course course--photo bevel photo reveal">
+            <img src="curso-bienestar.jpg" alt="Portada del curso 12 claves para el bienestar: «Disfruta de la vida, 12 claves del bienestar» sobre un campo de margaritas" width="700" height="375" loading="lazy" decoding="async">
+            <h4 class="sr-only">12 claves para el bienestar<span class="sr-only">: ¿Vives o existes?</span></h4>
+          </li>
+          <li class="course course--photo bevel photo reveal">
+            <img src="curso-reset.jpg" alt="Portada del curso Reset Mental 21 días: «reset 21. Conecta. Transforma. Disfruta.» junto a círculos con un lago, montañas y un embarcadero" width="700" height="375" loading="lazy" decoding="async">
+            <h4 class="sr-only">Reset Mental 21 días</h4>
+          </li>
+          <li class="course course--photo bevel photo reveal">
+            <img src="curso-autoliderazgo.jpg" alt="Portada del curso Autoliderazgo: «Autoliderazgo. Liderar el equipo desde la identidad» con dos mariposas y flores naranjas" width="700" height="375" loading="lazy" decoding="async">
+            <h4 class="sr-only">Autoliderazgo</h4>
+          </li>
         </ul>
         <div class="narrow">
           <p>El resto de cursos ya están en la comunidad y se van completando a lo largo del año de la mano de los directos. Cada mes se añade a la membresía un curso relacionado con el tema de ese mes.</p>
