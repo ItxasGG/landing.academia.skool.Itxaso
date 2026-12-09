@@ -570,7 +570,7 @@
   .about-me__text {
     max-width: 40rem; margin: 0 auto;
     font-size: 1.2rem; line-height: 1.7; font-weight: 700;
-    text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+    text-align: justify;
   }
   @media (min-width: 900px) {
     .split { grid-template-columns: 1fr 1fr; min-height: 36rem; }
@@ -583,6 +583,13 @@
     .two-col > :first-child { position: sticky; top: 7rem; }
   }
   .lead { font-size: 1.3rem; line-height: 1.5; }
+
+  /* Todos los párrafos justificados, sin partir palabras con guion */
+  p { text-align: justify; hyphens: manual; -webkit-hyphens: manual; }
+  /* En los bloques centrados, la última línea sigue centrada */
+  .manifesto p, .price-card p { text-align-last: center; }
+  /* Los titulares escritos como párrafo no se justifican */
+  p.display, .price-card .price { text-align: inherit; text-align-last: auto; }
 
   /* ---------- 4. Qué incluye ---------- */
   .divider { border: 0; border-top: 1px solid var(--black); margin: 0 auto; max-width: var(--max); }
@@ -616,7 +623,6 @@
   .community__title { margin: 0 0 1.5rem; }
   /* «Directos»: título solo con el contorno en negro */
   .directos__title { margin: 0 0 1.25rem; color: transparent; -webkit-text-stroke: 1.5px var(--black); }
-  .justified p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
   .community p { font-size: 1.25rem; font-weight: 700; line-height: 1.55; }
 
   .facts { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0 2rem; }
@@ -884,7 +890,7 @@
           <li><span class="pill">1 hora por Zoom</span></li>
           <li><span class="pill">grabados durante 6 meses</span></li>
         </ul>
-        <div class="narrow justified">
+        <div class="narrow">
           <p>Dos directos al mes por Zoom, los martes a las 20:30 (hora de Madrid), de una hora cada uno. Cada mes gira en torno a un tema de autoestima y bienestar. Los dos directos de ese mes lo trabajan desde ángulos distintos.</p>
           <p>Todos los directos quedan grabados durante 6 meses. Si un día no puedes asistir, puedes verlo después; además, puedes repasarlos las veces que te haga falta. En agosto los dos encuentros son seminarios grabados y en diciembre uno es en directo y el otro grabado.</p>
         </div>
