@@ -1,0 +1,6 @@
+# Permite que buscadores y asistentes de IA lean la página
+User-agent: *
+Allow: /
+
+# Cuando tengas la web publicada, añade el mapa del sitio:
+# Sitemap: https://TU-DOMINIO/sitemap.xml
