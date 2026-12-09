@@ -273,16 +273,19 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@500;700&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
   :root {
-    --white: #FFFFFF;
+    --white: #F7F7F5; /* Fondo */
     --black: #111111;
-    --orange: #F7BD70;
+    --mustard: #D8AD45; /* Mostaza, color de acento */
+    --blue: #6F8FA3; /* Azul, etiquetas del manifiesto */
+    --grey: #70706D;
     --green: #5B8B4F;
 
-    --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+    --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --font-sub: "Inter", Arial, sans-serif;
     --font-body: "PT Sans Narrow", "Arial Narrow", Arial, sans-serif;
 
     --cut: 28px;
@@ -323,15 +326,15 @@
   .skip-link:focus { top: 1rem; }
 
   :focus-visible { outline: 3px solid var(--black); outline-offset: 3px; }
-  .on-dark :focus-visible, .on-green :focus-visible { outline-color: var(--orange); }
+  .on-dark :focus-visible, .on-green :focus-visible { outline-color: var(--mustard); }
 
   /* ---------- Tipografía ---------- */
   .display {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 700;
     text-transform: uppercase;
-    line-height: 1.02;
-    letter-spacing: .01em;
+    line-height: .95;
+    letter-spacing: -.01em;
     margin: 0;
     text-wrap: balance;
   }
@@ -340,21 +343,17 @@
   .display--m  { font-size: clamp(1.9rem, 4.5vw, 3.25rem); }
 
   /* Palabra destacada: naranja sobre negro o blanco, negro sobre naranja, blanco sobre verde */
-  .on-dark .hl  { color: var(--orange); }
-  .on-light .hl {
-    color: var(--orange);
-    -webkit-text-stroke: 2px var(--black);
-    paint-order: stroke fill;
-  }
+  .on-dark .hl  { color: var(--mustard); }
+  .on-light .hl { color: var(--green); }
   /* Sobre naranja y verde el color destacado coincide con el del texto: se marca en trazo */
-  .on-orange .hl, .on-green .hl {
+  .on-mustard .hl, .on-green .hl {
     color: transparent;
     -webkit-text-stroke: 2px currentColor;
   }
-  .on-orange .hl { -webkit-text-stroke-color: var(--black); }
+  .on-mustard .hl { -webkit-text-stroke-color: var(--black); }
   .on-green .hl  { -webkit-text-stroke-color: var(--white); }
   @supports not (-webkit-text-stroke: 1px black) {
-    .on-orange .hl { color: var(--black); text-decoration: underline; }
+    .on-mustard .hl { color: var(--black); text-decoration: underline; }
     .on-green .hl  { color: var(--white); text-decoration: underline; }
   }
 
@@ -375,7 +374,7 @@
   .on-dark   { background: var(--black);  color: var(--white); }
   .on-light  { background: var(--white);  color: var(--black); }
   .on-green  { background: var(--green);  color: var(--white); }
-  .on-orange { background: var(--orange); color: var(--black); }
+  .on-mustard { background: var(--mustard); color: var(--black); }
 
   /* ---------- Esquinas biseladas ---------- */
   .bevel { clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
@@ -398,8 +397,8 @@
   /* ---------- Botones y píldoras ---------- */
   .btn {
     display: inline-flex; align-items: center; gap: .75rem;
-    font-family: var(--font-body); font-weight: 700;
-    font-size: .95rem; letter-spacing: .08em; text-transform: uppercase;
+    font-family: var(--font-sub); font-weight: 700;
+    font-size: .85rem; letter-spacing: .06em; text-transform: uppercase;
     text-decoration: none;
     padding: .55rem .55rem .55rem 1.5rem;
     border-radius: 999px;
@@ -409,7 +408,7 @@
   }
   .btn svg {
     width: 2.1rem; height: 2.1rem; padding: .45rem; flex: none;
-    border-radius: 50%; background: var(--orange); color: var(--black);
+    border-radius: 50%; background: var(--mustard); color: var(--black);
     transition: transform .2s ease;
   }
   .btn:hover svg { transform: translateX(4px); }
@@ -425,8 +424,9 @@
     border: 1px solid currentColor;
     border-radius: 999px;
     padding: .3rem .95rem;
-    font-size: .85rem;
-    letter-spacing: .08em;
+    font-family: var(--font-sub); font-weight: 500;
+    font-size: .78rem;
+    letter-spacing: .1em;
     text-transform: uppercase;
     line-height: 1.4;
   }
@@ -440,14 +440,14 @@
     transition: background-color .3s ease;
   }
   .topbar.is-scrolled { background: var(--black); }
-  .topbar :focus-visible { outline-color: var(--orange); }
+  .topbar :focus-visible { outline-color: var(--mustard); }
   .topbar__inner {
     max-width: var(--max); margin: 0 auto;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     padding: .8rem var(--pad-x);
   }
   .brand {
-    font-family: var(--font-display); text-transform: uppercase;
+    font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
     font-size: clamp(1rem, 3.6vw, 1.3rem); letter-spacing: .03em;
     text-decoration: none; line-height: 1.1;
     display: flex; align-items: center; gap: .75rem;
@@ -455,7 +455,7 @@
   .brand__text { display: flex; flex-direction: column; gap: .2rem; }
   .brand__logo { width: 52px; height: auto; flex: none; }
   .brand__sub {
-    font-family: var(--font-body); font-weight: 700;
+    font-family: var(--font-sub); font-weight: 500;
     font-size: .8rem; letter-spacing: .16em;
   }
   .topbar .btn { padding: .5rem 1.25rem; font-size: .9rem; background: var(--white); color: var(--black); border-color: var(--white); }
@@ -515,7 +515,7 @@
     display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem;
     margin-top: 2.25rem;
   }
-  .tags .pill { color: var(--orange); border-color: var(--orange); background: var(--black); }
+  .tags .pill { color: var(--blue); border-color: var(--blue); background: var(--black); }
   @media (min-width: 900px) {
     .manifesto { max-width: 52rem; margin: 0 auto; padding: 2.5rem 0; }
     .tags { margin: 0; }
@@ -536,28 +536,27 @@
   @media (prefers-reduced-motion: reduce) { .js .tags li { animation: none !important; } }
 
   .about-text {
-    max-width: 36rem; margin: clamp(3rem, 7vw, 4.5rem) auto 0;
-    text-align: center; color: var(--orange);
+    max-width: 40rem; margin: clamp(3rem, 7vw, 4.5rem) auto 0;
+    color: var(--white);
   }
 
   .features {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1.25rem;
     max-width: 66rem; margin: clamp(4rem, 9vw, 6rem) auto 0;
-    text-align: center;
   }
   @media (min-width: 900px) { .features { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; } }
   .feature svg {
     width: 52px; height: 52px;
-    stroke: var(--orange); fill: none; stroke-width: 1;
+    stroke: var(--mustard); fill: none; stroke-width: 1;
     stroke-linecap: round; stroke-linejoin: round;
     margin-bottom: 1.25rem;
   }
   .feature h3 {
-    font-family: var(--font-body); font-weight: 700; text-transform: uppercase;
-    font-size: 1rem; letter-spacing: .1em; line-height: 1.3; margin: 0 0 .5rem;
-    color: var(--orange);
+    font-family: var(--font-sub); font-weight: 700; text-transform: uppercase;
+    font-size: .95rem; letter-spacing: .02em; line-height: 1.3; margin: 0 0 .5rem;
+    color: var(--mustard);
   }
-  .feature p { color: rgba(255,255,255,.8); font-size: 1rem; max-width: 16rem; margin: 0 auto; }
+  .feature p { color: rgba(247,247,245,.82); font-size: 1rem; max-width: 16rem; }
 
   /* ---------- 3. Para quién es ---------- */
   .split { display: grid; }
@@ -589,8 +588,8 @@
   .divider { border: 0; border-top: 1px solid var(--black); margin: 0 auto; max-width: var(--max); }
   .intro { font-size: 1.25rem; max-width: 36rem; margin-top: 1.75rem; }
   .subhead {
-    font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
-    font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1; letter-spacing: .01em;
+    font-family: var(--font-sub); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.1; letter-spacing: -.01em;
     margin: 0 0 1.25rem;
   }
   .block { margin-top: clamp(3.5rem, 8vw, 5.5rem); }
@@ -602,16 +601,17 @@
   .course { --cut: 22px; min-height: 12rem; }
   .course__body { padding: 2rem 1.6rem; display: flex; flex-direction: column; height: 100%; justify-content: flex-end; }
   .course h4 {
-    font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
-    font-size: 1.6rem; line-height: 1.05; margin: 0;
+    font-family: var(--font-sub); font-weight: 700; text-transform: uppercase;
+    font-size: 1.15rem; line-height: 1.2; letter-spacing: -.01em; margin: 0;
   }
-  .course p { margin-top: .6rem; font-size: 1.1rem; font-style: italic; }
+  .course p { margin-top: .6rem; font-size: 1.1rem; font-style: italic; color: var(--grey); }
 
   .community {
     --cut: 28px;
     padding: clamp(2.25rem, 6vw, 4rem) clamp(1.75rem, 6vw, 4.5rem);
   }
   /* Texto en grueso y a 20px para que el blanco sobre verde cumpla el contraste de texto grande */
+  .community__title { margin: 0 0 1.5rem; }
   .community p { font-size: 1.25rem; font-weight: 700; line-height: 1.55; }
 
   .facts { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0 2rem; }
@@ -630,7 +630,7 @@
     padding: 1.6rem 1.5rem 1.75rem;
   }
   .month h3 {
-    font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+    font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
     font-size: 1.75rem; line-height: 1; margin: 0 0 .9rem; letter-spacing: .02em;
   }
   .month h3 small { font-family: var(--font-body); font-weight: 700; font-size: .95rem; letter-spacing: .08em; }
@@ -650,7 +650,7 @@
   .price-card {
     --cut: 40px;
     max-width: 36rem; margin: 0 auto; text-align: center;
-    background: var(--orange); color: var(--black);
+    background: var(--mustard); color: var(--black);
     padding: clamp(2.5rem, 7vw, 4rem) clamp(1.5rem, 6vw, 3.5rem);
   }
   /* Grueso y a 19px para que el blanco sobre verde cumpla el contraste de texto grande */
@@ -659,7 +659,7 @@
     font-weight: 700; font-size: 1.2rem; padding: .35rem 1.2rem;
   }
   .price {
-    font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+    font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
     font-size: clamp(3.5rem, 13vw, 6.5rem); line-height: 1;
     margin: 1.5rem 0 .75rem;
   }
@@ -667,7 +667,6 @@
   .price-note { margin: 1.75rem auto 2.25rem; max-width: 28rem; }
 
   /* ---------- Preguntas frecuentes ---------- */
-  #faq-title .hl { color: var(--green); }
   .faq { display: grid; gap: .9rem; max-width: 52rem; margin-top: clamp(2.5rem, 6vw, 3.5rem); }
   .faq__item { --cut: 16px; }
   .faq summary {
@@ -677,7 +676,7 @@
   }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary:focus-visible { outline-offset: -6px; }
-  .faq__icon { position: relative; width: 1.9rem; height: 1.9rem; flex: none; border-radius: 50%; background: var(--orange); }
+  .faq__icon { position: relative; width: 1.9rem; height: 1.9rem; flex: none; border-radius: 50%; background: var(--mustard); }
   .faq__icon::before, .faq__icon::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: .8rem; height: 1.5px;
     background: var(--black); transform: translate(-50%, -50%); transition: transform .2s ease;
@@ -688,10 +687,10 @@
   @media (prefers-reduced-motion: reduce) { .faq__icon::before, .faq__icon::after { transition: none; } }
 
   /* ---------- 7. Cierre ---------- */
-  .closing { text-align: center; }
-  .closing .display { max-width: 14ch; margin: 0 auto; line-height: 1.1; }
+  .closing { text-align: left; }
+  .closing .display { max-width: 14ch; line-height: .98; }
   /* Texto grande para que el blanco sobre verde cumpla el contraste */
-  .closing p { font-size: 1.5rem; line-height: 1.4; max-width: 32rem; margin: 2rem auto 2.5rem; }
+  .closing p { font-size: 1.5rem; line-height: 1.4; max-width: 32rem; margin: 2rem 0 2.5rem; }
 
   /* ---------- Pie ---------- */
   .footer { padding: 2.25rem var(--pad-x); }
@@ -700,9 +699,9 @@
     display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem;
     font-size: 1rem;
   }
-  .footer li + li::before { content: "·"; margin-right: 1rem; color: var(--orange); }
+  .footer li + li::before { content: "·"; margin-right: 1rem; color: var(--mustard); }
   .footer a { text-underline-offset: 3px; }
-  .footer a:hover { color: var(--orange); }
+  .footer a:hover { color: var(--mustard); }
 
   /* ---------- Aparición suave ---------- */
   .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
@@ -875,7 +874,7 @@
       </div>
 
       <div class="block community bevel on-green reveal">
-        <h3 class="subhead">Comunidad</h3>
+        <h3 class="display display--l community__title">Comunidad</h3>
         <div class="narrow">
           <p>La Academia no es solo un lugar de cursos: es una comunidad. Todas las preguntas que plantees en ella las contesto yo personalmente.</p>
           <p>En el chat de la comunidad puedes apoyarte en el resto del grupo, compartir lo que te parezca interesante y abrir espacios de diálogo sobre los temas que trabajamos.</p>
@@ -885,7 +884,7 @@
   </section>
 
   <!-- 5. UN TEMA CADA MES EN 2027 -->
-  <section class="section on-orange cut" aria-labelledby="calendario-title">
+  <section class="section on-mustard cut" aria-labelledby="calendario-title">
     <div class="wrap">
       <h2 id="calendario-title" class="display display--l">Un tema cada mes en <span class="hl">2027</span></h2>
       <p class="kickoff">El año arranca el <time datetime="2027-01-12T20:30+01:00">martes 12 de enero de 2027 a las 20:30</time> con el directo «Piensas, luego creas», dedicado al pensamiento creativo.</p>
