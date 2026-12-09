@@ -614,6 +614,9 @@
   }
   /* Texto en grueso y a 20px para que el blanco sobre verde cumpla el contraste de texto grande */
   .community__title { margin: 0 0 1.5rem; }
+  /* «Directos»: título solo con el contorno en negro */
+  .directos__title { margin: 0 0 1.25rem; color: transparent; -webkit-text-stroke: 1.5px var(--black); }
+  .justified p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
   .community p { font-size: 1.25rem; font-weight: 700; line-height: 1.55; }
 
   .facts { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0 2rem; }
@@ -874,14 +877,14 @@
       </div>
 
       <div class="block">
-        <h3 class="subhead">Directos</h3>
+        <h3 class="display display--l directos__title">Directos</h3>
         <ul class="facts">
           <li><span class="pill">2 directos al mes</span></li>
           <li><span class="pill">martes a las 20:30 (hora de Madrid)</span></li>
           <li><span class="pill">1 hora por Zoom</span></li>
           <li><span class="pill">grabados durante 6 meses</span></li>
         </ul>
-        <div class="narrow">
+        <div class="narrow justified">
           <p>Dos directos al mes por Zoom, los martes a las 20:30 (hora de Madrid), de una hora cada uno. Cada mes gira en torno a un tema de autoestima y bienestar. Los dos directos de ese mes lo trabajan desde ángulos distintos.</p>
           <p>Todos los directos quedan grabados durante 6 meses. Si un día no puedes asistir, puedes verlo después; además, puedes repasarlos las veces que te haga falta. En agosto los dos encuentros son seminarios grabados y en diciembre uno es en directo y el otro grabado.</p>
         </div>
