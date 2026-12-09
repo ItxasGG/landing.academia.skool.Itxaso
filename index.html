@@ -591,6 +591,14 @@
   /* Los titulares escritos como párrafo no se justifican */
   p.display, .price-card .price { text-align: inherit; text-align-last: auto; }
 
+  /* Lista de «Para quién es» */
+  .bullets { margin-top: 1.5rem; display: grid; gap: .9rem; }
+  .bullets li { position: relative; padding-left: 1.6rem; font-size: 1.25rem; line-height: 1.5; }
+  .bullets li::before {
+    content: ""; position: absolute; left: 0; top: .6em;
+    width: .55rem; height: .55rem; background: var(--green);
+  }
+
   /* ---------- 4. Qué incluye ---------- */
   .divider { border: 0; border-top: 1px solid var(--black); margin: 0 auto; max-width: var(--max); }
   .intro { font-size: 1.25rem; max-width: 36rem; margin-top: 1.75rem; }
@@ -839,10 +847,12 @@
       <h2 id="para-quien-title" class="display display--l">Para quién es</h2>
       <div class="narrow">
         <p class="lead">La Academia está pensada, sobre todo, para personas que quieren hacer cambios saludables en su vida y mantenerlos en el tiempo: cambiar hábitos, revisar su forma de pensar y gestionar su día a día de otra manera en un mundo que va tan rápido. No importa a qué te dediques ni en qué momento de tu vida estés.</p>
-        <p>Es tu momento de calma para pararte a reflexionar y decidir quién quieres ser, cómo quieres ser y qué decisiones vas a tomar en tu vida.</p>
-        <p>Cuando ya has dado el paso, la membresía te ayuda a mantener lo conseguido y a seguir mejorando. Cada mes es una oportunidad para revisar dónde estás, afianzar lo que te funciona y dar el siguiente paso.</p>
-        <p>Si te reconoces en el cansancio de tener que estar siempre a la altura, si te cuesta parar sin sentir culpa o si sabes que mereces vivir con más calma y no sabes por dónde empezar, este espacio es para ti.</p>
-        <p>No es un lugar de trucos rápidos. Es un espacio para crecer desde dentro, descubrir lo que puedes aportar y vivir de una forma más sana y más tuya.</p>
+        <ul class="bullets">
+          <li>Reflexiono y decido quién elijo ser.</li>
+          <li>Mantengo y afianzo mis cambios.</li>
+          <li>La Academia me proporciona una ruta con un mapa claro de cómo conseguir lo que quiero.</li>
+          <li>No es un lugar de trucos rápidos. Crecemos desde dentro y con autenticidad.</li>
+        </ul>
       </div>
     </div>
   </section>
