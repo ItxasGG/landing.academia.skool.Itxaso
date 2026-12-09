@@ -2,5 +2,4 @@
 User-agent: *
 Allow: /
 
-# Cuando tengas la web publicada, añade el mapa del sitio:
-# Sitemap: https://TU-DOMINIO/sitemap.xml
+Sitemap: https://academia.itxasogurrea.com/sitemap.xml
